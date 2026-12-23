@@ -18,7 +18,7 @@ public class Main {
 
     @Bean
     public HikariDataSource dataSource(DataSourceProperties properties) {
-        Definitions.validateTeamName();
+        Definitions.validateTeam();
         HikariDataSource dataSource = properties.initializeDataSourceBuilder()
                 .type(HikariDataSource.class).build();
         // כל חיבור חדש יעבוד בסכמת הצוות, גם כשהשרת מטפל בכמה בקשות במקביל.

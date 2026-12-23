@@ -2,7 +2,7 @@
 
 הפרויקט מבוסס על [תשתית הקורס](https://github.com/ShaiAshCollege464/boiler-plate-ach-2026). הוא כולל שרת Spring Boot וחיבור ל־PostgreSQL. התחילו גם מ[מאגר הלקוח](https://github.com/ShaiAshCollege464/liquid-democracy-client-2026).
 
-**לפני ההרצה החליפו את שם הצוות.** הקוד בכוונה לא יתקמפל עד להשלמת השורה במחלקה `Definitions`. השרת ייצור את הסכמה, ואתם אחראים לקוד שיוצר את הטבלאות.
+**לפני ההרצה הגדירו את שם הצוות ואת שמות כל חבריו.** הקוד בכוונה לא יתקמפל עד להשלמת שתי השורות במחלקה `Definitions`. השרת ייצור את הסכמה, ואתם אחראים לקוד שיוצר את הטבלאות.
 
 ## עבודה במאגרי הצוות
 
@@ -24,15 +24,18 @@ git remote -v
 
 שמרו שינויים ב־Commits עם הודעות ברורות ובצעו Push לאורך הפיתוח. בהגשה שתפו את הקישורים לשני המאגרים, ודאו שלמרצה יש גישה לקוד ולהיסטוריית הפעילות והציגו את המערכת. כל אחד מחברי הצוות יענה על שאלות על הארכיטקטורה.
 
-## בחירת שם הצוות
+## הגדרת פרטי הצוות
 
-פתחו את [הקובץ Definitions.java](src/main/java/com/college/utils/Definitions.java) והחליפו את `ENTER_TEAM_NAME_HERE` בשם הייחודי שלכם במירכאות. לדוגמה, השורה אחרי העריכה יכולה להיראות כך.
+פתחו את [הקובץ Definitions.java](src/main/java/com/college/utils/Definitions.java). החליפו את `ENTER_TEAM_NAME_HERE` בשם הצוות במירכאות ואת `ENTER_TEAM_MEMBERS_HERE` בשמות החברים במירכאות, מופרדים בפסיקים. לדוגמה, כך ייראה הקוד של צוות עם שלושה חברים.
 
 ```java
 public static final String TEAM_NAME = "team_orbit";
+public static final List<String> TEAM_MEMBERS = List.of("נועה לוי", "עומר כהן", "יעל ישראלי");
 ```
 
 בחרו שם משלכם באורך של עד 63 תווים. התחילו באות אנגלית קטנה והשתמשו רק באותיות אנגליות קטנות, ספרות וקו תחתון. השמות `public`, `information_schema` ושמות המתחילים ב־`pg_` אינם מותרים. שמרו את השם שבחרתם במאגר הצוות.
+
+הכניסו לרשימה 2–4 שמות, אחד לכל חבר צוות. אפשר לכתוב שמות בעברית. השרת בודק שאין שם ריק. השמות יוצגו בלוח הבקרה לפי הסדר ברשימה. לאחר שינוי בקוד הפעילו את השרת מחדש.
 
 ## הרצת השרת
 
@@ -48,10 +51,20 @@ public static final String TEAM_NAME = "team_orbit";
 
 הריצו את [המחלקה Main](src/main/java/com/college/Main.java) מסביבת הפיתוח, או הפעילו משורש הפרויקט ב־PowerShell באמצעות `.\mvnw.cmd spring-boot:run`. במערכות Linux ו־macOS אפשר להריץ `sh mvnw spring-boot:run`.
 
-פתחו את [בדיקת החיבור](http://localhost:8080/check-db) אחרי הופעת ההודעה `Team schema is ready`. כשהחיבור תקין והסכמה פעילה תקבלו את התשובה הבאה.
+## שתי בקשות לדוגמה
+
+כשההודעה `Team schema is ready` מופיעה, פתחו את הלקוח ועברו ללוח הבקרה. אפשר גם לפתוח את הקישורים הבאים ישירות בדפדפן. שתי מחלקות התשובה יורשות מ־[המחלקה BasicResponse](src/main/java/com/college/responses/BasicResponse.java), שמספקת את השדות `success` ו־`errorCode`.
+
+**בקשה לקבלת שם הצוות** דרך [הנתיב הראשון](http://localhost:8080/get-system-info) מפעילה את `GET /get-system-info`. הבקר בודק דרך `DbUtils` שסכמת הצוות פעילה ומחזיר [תשובה מסוג SystemInfoResponse](src/main/java/com/college/responses/SystemInfoResponse.java).
 
 ```json
-{"success":true,"errorCode":null}
+{"success":true,"errorCode":null,"teamName":"team_orbit"}
+```
+
+**בקשה לקבלת חברי הצוות** דרך [הנתיב השני](http://localhost:8080/get-team-members) מפעילה את `GET /get-team-members`. הבקר מחזיר [תשובה מסוג TeamMembersResponse](src/main/java/com/college/responses/TeamMembersResponse.java). רשימת המחרוזות מסוג `List<String>` מגיעה ללקוח כמערך של שמות.
+
+```json
+{"success":true,"errorCode":null,"teamMembers":["נועה לוי","עומר כהן","יעל ישראלי"]}
 ```
 
 ## מה התשתית עושה ומה עליכם לפתח
@@ -60,4 +73,4 @@ public static final String TEAM_NAME = "team_orbit";
 
 **כתבו במתודה `createTables()` את הקוד להקמת הטבלאות, הקשרים, האילוצים והאינדקסים.** המתודה נקראת אוטומטית אחרי הכנת הסכמה. הקפידו שהרצה חוזרת תשמור על הנתונים. הכינו גם את נתוני ההדגמה בקוד, בלי לשכפל אותם. כך אפשר יהיה לבדוק את הפרויקט בהרצה בלבד.
 
-לדוגמה, [הבקר GeneralController](src/main/java/com/college/controllers/GeneralController.java) קורא ל־`DbUtils` ומחזיר [תשובה מסוג BasicResponse](src/main/java/com/college/responses/BasicResponse.java) בפורמט JSON. קוד שגיאה 1 מציין תקלה בגישה למסד וקוד 2 מציין שהסכמה הפעילה אינה סכמת הצוות. רכזו את השאילתות ב־`DbUtils`. את לוגיקת המערכת תאפיינו ותממשו בעצמכם.
+אם בדיקת הסכמה נכשלת, [הבקר GeneralController](src/main/java/com/college/controllers/GeneralController.java) מחזיר תשובה מסוג `BasicResponse` עם `success=false`. קוד שגיאה 1 מציין תקלה בגישה למסד וקוד 2 מציין שהסכמה הפעילה אינה סכמת הצוות. רכזו את השאילתות ב־`DbUtils`. את לוגיקת המערכת תאפיינו ותממשו בעצמכם.
